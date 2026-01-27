@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getBaseURL } from '@/lib/api';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -129,7 +130,7 @@ export default function CohortDetailPage() {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(`https://niceschool-be-1.onrender.com/api/academics/cohorts/${id}`);
+      const response = await fetch(`${getBaseURL()}/academics/cohorts/${id}`);
       
       if (!response.ok) {
         throw new Error(`Failed to fetch cohort: ${response.status}`);

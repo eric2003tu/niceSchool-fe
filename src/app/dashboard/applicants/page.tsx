@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getBaseURL } from '@/lib/api';
 import Link from 'next/link';
 import {
   Card,
@@ -179,7 +180,7 @@ export default function ApplicantsPage() {
   const fetchApplicants = async () => {
     try {
       setLoading(true);
-      const response = await fetch( `https://niceschool-be-1.onrender.com/api/admissions/applicants?page=${currentPage}&limit=${itemsPerPage}`, {
+      const response = await fetch( `${getBaseURL()}/admissions/applicants?page=${currentPage}&limit=${itemsPerPage}`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
           'accept': '*/*'

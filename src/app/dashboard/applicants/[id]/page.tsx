@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getBaseURL } from '@/lib/api';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -287,7 +288,7 @@ export default function ApplicantDetailPage() {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(`https://niceschool-be-1.onrender.com/api/admissions/applicants/${id}`, {
+      const response = await fetch(`${getBaseURL()}/admissions/applicants/${id}`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
           'accept': '*/*'

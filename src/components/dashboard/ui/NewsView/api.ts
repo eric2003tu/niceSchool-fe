@@ -1,6 +1,7 @@
 import { NewsArticle } from "./types";
 
-const API_ENDPOINT = process.env.NEXT_PUBLIC_API_ENDPOINT || "https://niceschool-be-2.onrender.com/api/news";
+import { getBaseURL } from '@/lib/api';
+const API_ENDPOINT = `${getBaseURL()}/news`;
 
 export const fetchArticles = async (): Promise<NewsArticle[]> => {
   const token = localStorage.getItem("authToken");

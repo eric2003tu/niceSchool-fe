@@ -29,7 +29,8 @@ const NewsSchema = z.object({
 
 type CreateNewsDto = z.infer<typeof NewsSchema>;
 
-const API_ENDPOINT = process.env.NEXT_PUBLIC_API_ENDPOINT || "https://niceschool-be-2.onrender.com/api/news";
+import { getBaseURL } from '@/lib/api';
+const API_ENDPOINT = `${getBaseURL()}/news`;
 
 const AddNews: React.FC = () => {
   const router = useRouter();

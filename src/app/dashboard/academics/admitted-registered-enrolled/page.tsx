@@ -2,6 +2,7 @@
 
 
 import React, { useEffect, useState, useMemo } from "react";
+import { getBaseURL } from '@/lib/api';
 import { Input } from "@/components/ui/input";
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select";
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/components/ui/table";
@@ -59,7 +60,7 @@ const AdmittedRegisteredEnrolledStudentsPage: React.FC = () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch("https://niceschool-be-1.onrender.com/api/academics/students/admitted-registered-enrolled");
+        const res = await fetch(`${getBaseURL()}/academics/students/admitted-registered-enrolled`);
         if (!res.ok) throw new Error("Failed to fetch students");
         const data = await res.json();
         setStudents(data.data || []);
