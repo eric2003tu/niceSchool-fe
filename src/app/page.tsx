@@ -43,8 +43,8 @@ export default function Home() {
 
       {/* Main content section */}
       <section className="w-full pt-[header-height]">
-        <Main/>
-        <HomeCard/>
+        <Main/>...
+jkpjhm,,,a,,a,,        <HomeCard/>
         <Program/>
         <Life/>
         <Testimanial/>

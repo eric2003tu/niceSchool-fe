@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getBaseURL } from '@/lib/api';
 import { useRouter, useParams } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/login/Card";
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/components/ui/table";
@@ -39,7 +40,7 @@ export default function StudentDetailPage() {
       setLoading(true);
       setError("");
       try {
-        const res = await fetch(`https://niceschool-be-1.onrender.com/api/academics/students/admitted-registered-enrolled/${id}`);
+        const res = await fetch(`${getBaseURL()}/academics/students/admitted-registered-enrolled/${id}`);
         if (!res.ok) throw new Error("Failed to fetch student");
         const data = await res.json();
         setStudent(data);

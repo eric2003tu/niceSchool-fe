@@ -1,13 +1,13 @@
 import axios from 'axios';
 
 // Determine backend URL based on frontend environment
-const getBaseURL = () => {
+export const getBaseURL = () => {
   if (typeof window !== 'undefined') {
     return window.location.hostname === 'localhost'
-      ?   'http://localhost:3001/api'           // Local backend
-      :   'https://niceschool-be-1.onrender.com/api'; // Render backend
+      ? process.env.NEXT_PUBLIC_LOCAL_BACKEND_URL // Local backend
+      : process.env.NEXT_PUBLIC_ONLINE_BACKEND_URL; // Render backend
   }
-  return 'https://niceschool-be-1.onrender.com/api'; // Default for SSR
+  return process.env.NEXT_PUBLIC_ONLINE_BACKEND_URL; // Default for SSR
 };
 
 // Axios instance

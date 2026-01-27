@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getBaseURL } from '@/lib/api';
 import Link from 'next/link';
 import {
   Card,
@@ -229,7 +230,7 @@ export default function ApplicationsPage() {
         ...(departmentFilter !== 'all' && { department: departmentFilter }),
       });
 
-      const response = await fetch(`https://niceschool-be-1.onrender.com/api/admissions/applications`, {
+      const response = await fetch(`${getBaseURL()}/admissions/applications`, {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
           'accept': '*/*'

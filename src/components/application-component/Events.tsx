@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { getBaseURL } from '@/lib/api';
 import { EventTable } from "./EventTable";
 import { EventFilters } from "./EventFilters";
 import { PaginationControls } from "./PaginationControls";
@@ -89,7 +90,7 @@ export const Events = () => {
           ...(statusFilter !== 'all' && { status: statusFilter })
         });
 
-const response = await fetch(`https://niceschool-be-2.onrender.com/api/events?${query}`, {
+const response = await fetch(`${getBaseURL()}/events?${query}`, {
   method: 'GET',
   headers: {
     'Authorization': `Bearer ${token}`,
@@ -141,8 +142,8 @@ const response = await fetch(`https://niceschool-be-2.onrender.com/api/events?${
 
     try {
       const url = selectedEvent 
-        ? `https://niceschool-be-2.onrender.com/api/events/${selectedEvent.id}`
-        : 'https://niceschool-be-2.onrender.com/api/events';
+        ? `${getBaseURL()}/events/${selectedEvent.id}`
+        : `${getBaseURL()}/events`;
       
       const method = selectedEvent ? 'PATCH' : 'POST';
       
@@ -176,7 +177,7 @@ const response = await fetch(`https://niceschool-be-2.onrender.com/api/events?${
     }
 
     try {
-      const response = await fetch(`https://niceschool-be-2.onrender.com/api/events/${selectedEvent.id}`, {
+      const response = await fetch(`${getBaseURL()}/events/${selectedEvent.id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getBaseURL } from '@/lib/api';
 import Link from 'next/link';
 import {
   Card,
@@ -124,7 +125,7 @@ export default function ProgramsPage() {
 
   const fetchPrograms = async () => {
     try {
-      const response = await fetch('https://niceschool-be-1.onrender.com/api/academics/all-programs');
+      const response = await fetch(`${getBaseURL()}/academics/all-programs`);
       const data: ProgramsResponse = await response.json();
       setPrograms(data.data);
       setFilteredPrograms(data.data);
