@@ -1,22 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import { Providers } from "@/components/school/Providers";
 import "@/app/globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  title: `NiceSchool`,
-  description: "School app",
-  icons: {
-    icon: "favicon.ico",}
+  title: "Nice High School",
+  description:
+    "Apply to Nice High School, follow your application, and see timetables, attendance and grades.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#26111d",
 };
 
 export default function RootLayout({
@@ -25,11 +21,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
-      >
-        {children}
+    <html lang="en" className={archivo.variable}>
+      <body className="min-h-screen antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
